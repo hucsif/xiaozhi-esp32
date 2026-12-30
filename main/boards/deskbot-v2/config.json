@@ -1,0 +1,14 @@
+{
+    "type": "deskbot-v2",
+    "target": "esp32s3",
+    "builds": [{
+        "name": "deskbot-v2",
+        "sdkconfig_append": [
+            "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y",
+            "CONFIG_USE_AFE_WAKE_WORD=y",
+            "CONFIG_USE_AUDIO_PROCESSOR=y",
+            "CONFIG_CODEC_ES7210_SUPPORT=y",
+            "CONFIG_CODEC_ES8311_SUPPORT=y"
+        ]
+    }]
+}

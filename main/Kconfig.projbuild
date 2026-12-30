@@ -179,6 +179,9 @@ choice BOARD_TYPE
     config BOARD_TYPE_BREAD_COMPACT_WIFI_CAM
         bool "Bread Compact Wi-Fi + LCD + Camera (面包板)"
         depends on IDF_TARGET_ESP32S3
+    config BOARD_TYPE_DESKBOT_V2
+        bool "Deskbot V2 JD9853 ES7210 ES8311"
+        depends on IDF_TARGET_ESP32S3
     config BOARD_TYPE_DF_S3_AI_CAM
         bool "DFRobot ESP32-S3 AI Camera Module"
         depends on IDF_TARGET_ESP32S3
@@ -642,6 +645,10 @@ choice BOARD_TYPE
         bool "ESP32-S3-WROOM-1U-N16R8 (小歪 Deskbot v2 主控板)"
         depends on IDF_TARGET_ESP32S3
 endchoice
+
+if BOARD_TYPE_DESKBOT_V2
+rsource "boards/deskbot-v2/Kconfig.bot"
+endif
 
 choice XIAOZHI_NETWORK_TYPE
     prompt "Network Type"
@@ -1157,5 +1164,7 @@ menu "TAIJIPAI_S3_CONFIG"
     help
         启动双声道
 endmenu
+
+
 
 endmenu

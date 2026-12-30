@@ -1,0 +1,47 @@
+menu "Deskbot"
+config BOT_TIMEOUT
+    int "Idle timeout after last stable speech (s)"
+    range 5 600
+    default 30
+config BOT_SWAP
+    bool "Swap microphone channels"
+    default n
+config BOT_GAIN
+    int "ES7210 microphone gain (dB)"
+    range 0 36
+    default 24
+config BOT_MOTOR
+    bool "Enable physical motor after manual calibration"
+    default n
+config BOT_LEFT
+    int "ADC at safe left angle (not hard stop)"
+    range 0 4095
+    default 0
+config BOT_CENTER
+    int "ADC at zero (straight ahead)"
+    range 0 4095
+    default 0
+config BOT_RIGHT
+    int "ADC at safe right angle (not hard stop)"
+    range 0 4095
+    default 0
+config BOT_TRAVEL
+    int "Calibrated safe degrees each side of zero"
+    range 10 85
+    default 30
+config BOT_REVERSE
+    bool "Invert physical motor direction (IN1 normally moves right)"
+    default n
+config BOT_PWM
+    int "Maximum PWM percent"
+    range 20 65
+    default 35
+config BOT_LD
+    bool "LD2450 UART1 receive diagnostics"
+config BOT_R60
+    bool "R60ABD1 UART2 receive diagnostics (check connector!)"
+config BOT_VOC_BAUD
+    int "21VOC raw UART0 RX baud after verification (0 disables)"
+    range 0 921600
+    default 0
+endmenu
