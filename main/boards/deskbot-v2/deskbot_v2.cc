@@ -47,7 +47,7 @@ static Display* init_lcd() {
     ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI2_HOST, &cfg, &io));
     // Use only the shared DCS rectangle writer (2A/2B/2C), never ST7789 init.
     esp_lcd_panel_dev_config_t dev = {};
-    dev.reset_gpio_num = -1;
+    dev.reset_gpio_num = GPIO_NUM_NC;
     dev.rgb_ele_order = LCD_RGB_ELEMENT_ORDER_RGB;
     dev.bits_per_pixel = 16;
     esp_lcd_panel_handle_t panel = nullptr;
